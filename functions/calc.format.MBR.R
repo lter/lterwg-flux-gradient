@@ -73,6 +73,11 @@ format.MBR <- function(df){
     common.names <- common.names[ common.names !='match_time']
     F.df <- df %>% select(all_of(common.names), all_of(flux.names))
     flux.names.new = gsub(paste('_', gas, sep=''), '', flux.names)
+    # L from flag.all.gas.stability is the common CO2-reference stability field.
+    # Keep the gas-specific recalculated L under its own name after removing the gas suffix.
+    flux.names.new[flux.names.new == "L" & "L" %in% common.names] <- "L_gas"
+    if (anyDuplicated(c(common.names, flux.names.new)))
+      stop("Duplicate columns after MBR gas formatting: ", gas, ": ", paste(c(common.names, flux.names.new)[duplicated(c(common.names, flux.names.new))], collapse = ", "))
     names( F.df ) = c( common.names, flux.names.new )
     F.df$gas <- gas
     F.df$cross_grad_flag <- 0 # I added this so that I can have one filter function

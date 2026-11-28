@@ -168,3 +168,8 @@ Known limitations (not changed):
 ## Supplementary Resources
 
 LTER Scientific Computing Team [website](https://lter.github.io/scicomp/) & NCEAS' [Resources for Working Groups](https://www.nceas.ucsb.edu/working-group-resources)
+
+## Data Citation
+
+Malone, S.L., A.R. Desai, J.D. Gewirtzman, C. Rey-Sanchez, S.A. Jurado, K.B. Delwiche, A. Chen, D.E. Reed, C.R. Florian, C.S. Sturtevant, J.H. Matthes, and R. Commane. 2026. Benchmark dataset for comparing eddy covariance measurements and gradient flux calculations across 47 National Ecological Observatory Network (NEON) flux towers, August 2021 - August 2026 ver 3. Environmental Data Initiative. https://doi.org/10.6073/pasta/0d3b37045263dd7f4aa2d61d33dda33e (Accessed 2026-11-28).
+
