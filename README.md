@@ -144,6 +144,17 @@ Known limitations (not changed):
 
 `flow.icos.data.1sec.summarize.R`: Aggregates ICOS high frequency data.
 
+### Storage-flux and AmeriFlux checks (review of essd-2026-413)
+
+Run on their own, not part of the main workflow:
+- `flow.neon.storage.compile.R`: assembles the per-site storage-flux CSVs into `NEON_storage.RData`.
+- `flow.neon.storage.metadata.R`: data dictionary for the site-level storage-flux files from `flow.neon.storage.R`.
+- `flow.plot.neon.storage.gapfilled.R`: per-site plots of gap-filled CO2, H2O and CH4 storage fluxes.
+- `flow.compare.ameriflux.storage.R` and `flow.plot.ameriflux.storage.comparison.R`: NEON CO2 storage flux against AmeriFlux BASE `SC` at matching towers, and the site-level figure.
+- `flow.compare.neon.fcstor.ameriflux.co2.R`: NEON aligned `FC_stor_interp` against AmeriFlux `SC`.
+- `flow.compare.abby.ameriflux.co2.R` and `flow.check.abby.timestamp.convention.R`: ABBY storage flux against AmeriFlux and the timestamp-convention sensitivity.
+- `flow.neon.windspeed.height.R`: mean and SE of wind speed at each tower height with canopy height, all NEON sites.
+
 ## Function Folder
 - Use hierarchical naming with the active verb first, i.e. "flag.iqr.R"
 - This is where all functions called by flow. scripts in Workflow Folder are stored
@@ -153,6 +164,8 @@ Known limitations (not changed):
 
 ## Deprecated Folder
 - This is where unused workflows and functions are stored
+- Moved there before the November 2026 release: `flow.flux.final.R` (repository root; ran on the evaluation site list), `compile.data.availability.AOP.R`, and earlier `flow.calc.flag.windprof.batch.R`, `calc.eddydiff.windprof.R` and `Super_Bad_Skirts.R`.
+- `flow.recreate.evaluation.dataframe_from_EDI.R` was removed here; the current version is in `lterwg-flux-gradient-eval/workflows/`.
 
 ## NEON Data Products
 - Relative humidity: https://data.neonscience.org/data-products/DP1.00098.001
