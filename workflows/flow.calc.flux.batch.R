@@ -92,7 +92,7 @@ for(site in site.list){
   # (geometric-mean z without d, NEON roughLength_interp) and would overwrite SITE_WP_9min.Rdata,
   # so it is not run here.
   # print('Running WP')
-  # source(file.path(gh_repo, "workflows", "flow.calc.flag.windprof.batch.R"))
+  # (flow.calc.flag.windprof.batch.R is now in deprecated/)
   # print('WP Done')
   
   print('done')

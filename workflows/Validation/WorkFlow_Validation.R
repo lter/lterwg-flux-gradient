@@ -69,6 +69,9 @@ for(site in site.list){
   
   # Load Data:
   load(fs::path(localdir, site, paste0(site, '_aligned_conc_flux_9min.RData')))
+  # Pressure in kPa for the Obukhov length (SE-Sto and FI-Hyy store hPa in P_kPa)
+  source(file.path(DirRepo, "functions", "fix.pressure.units.R"))
+  min9Diff.list <- fix.pressure.units(min9Diff.list, site)
   
   dirTmp <- file.path(localdir, site)
   

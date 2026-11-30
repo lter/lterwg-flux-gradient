@@ -89,7 +89,7 @@ Note: if you need to download the output from `flow.neon.data.format.conc.diffs.
 
 ### Flux Calculation
 
-5. `flow.calc.flux.batch.R`: Loads aligned concentration & flux data locally and calculates the fluxes using MBR (`flow.calc.flag.mbr.batch.R`), AE (`flow.calc.flag.aero.batch.R`), and WP (`flow.calc.flag.windprof.batch.R`) methods and adds quality flag columns, month, hour, residual, rmse for calculated fluxes. Saves output as `SITE_AE_9min.Rdata`, `SITE_MBR_9min.RData`, and `SITE_WP_9min.Rdata`. Zips and optionally uploads to Google Drive, except `SITE_AE_9min.zip` was not able to export to Google Drive so `SITE_AE_9min.Rdata` was exported instead.
+5. `flow.calc.flux.batch.R`: Loads aligned concentration & flux data locally and calculates the fluxes using MBR (`flow.calc.flag.mbr.batch.R`) and AE and WP (`flow.calc.flag.aero.batch.R`, which writes the Eq. 7 WP fluxes; the older `flow.calc.flag.windprof.batch.R` is in `deprecated/`) methods and adds quality flag columns, month, hour, residual, rmse for calculated fluxes. Saves output as `SITE_AE_9min.Rdata`, `SITE_MBR_9min.RData`, and `SITE_WP_9min.Rdata`. Zips and optionally uploads to Google Drive, except `SITE_AE_9min.zip` was not able to export to Google Drive so `SITE_AE_9min.Rdata` was exported instead.
 
 6. `flow.evaluation.dataframe.R`: Loads flux calculations locally and standardizes the data format from the MBR, AE, and WP. Develops the validation dataframes needed to perform the evaluation. Saves output as `SITE_Evaluation.RDATA`. Optionally uploads to Google Drive.
    
@@ -114,10 +114,10 @@ so the published outputs are kept. Steps 1–4 do not need to be rerun.
 | `canopy.flag` uses each pair's lower inlet (was the lowest inlet at the site) | `calc.stability.correction.R` |
 | `zeta` and `Stability_Exteme` are each pair's (z − d)/L, z = √(zA·zB), z − d ≥ 0.1 m (was (h − d)/L, the same for every pair) | `flag.all.gas.stability.R` |
 | WP diffusivity uses z − d without the 0.1 m AE floor, so pairs with z − d ≤ z0 are NA as described | `calc.eddydiff.aero.R` |
-| WP fluxes (Eq. 7, z − d and z0 = 0.1 h) are calculated in the AE batch (`DoWP = 1`, column `EddyDiff_WP`); `flow.calc.flag.windprof.batch.R` (different K) is not run | `flow.calc.flag.aero.batch.R`, `flow.calc.flux.batch.R` |
+| WP fluxes (Eq. 7, z − d and z0 = 0.1 h) are calculated in the AE batch (`DoWP = 1`, column `EddyDiff_WP`); `flow.calc.flag.windprof.batch.R` and `calc.eddydiff.windprof.R` (different K) moved to `deprecated/`; the validation-site scripts use the AE batch too | `flow.calc.flag.aero.batch.R`, `flow.calc.flux.batch.R` |
 
 Known limitations (not changed):
-- **Stability ranges.** The stability corrections (φh = 1 + 5ζ for ζ > 0; (1 − 16ζ)^−1/2 for ζ ≤ 0) were derived for roughly −5 < ζ < 0 and 0 ≤ ζ < 1. That is their range of validity, not a filter: they are applied to all values. In the 2021–2026 run 0.07 % (AE) and 0.13 % (WP) of filtered values were outside it.
+- **Stability ranges.** The stability corrections (φh = 1 + 5ζ for ζ > 0; (1 − 16ζ)^−1/2 for ζ ≤ 0) were derived for roughly −5 < ζ < 0 and 0 ≤ ζ < 1. That is their range of validity, not a filter: they are applied to all values. In the v3b 2021–2026 run 0.05 % (AE) and 0.10 % (WP) of filtered values were outside it (eval repo `workflows/manuscript/ms_S2.4_stability_range.R`).
 - **Bootstrap SD.** The bootstrap draws use the variance of the 1-Hz concentrations within each 6-min sample, so `dConc_sd` (and the SNR = |ΔC|/sd(ΔC)) reflects within-sample variability, not the uncertainty of the 6-min mean.
 - **Air pressure** comes from the single barometer at mid-tower.
 

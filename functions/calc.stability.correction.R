@@ -24,13 +24,13 @@ calc.stability.correction <- function(sitecode, gas, min9){
   if( sitecode == "US-Uaf"){
     # Define top level where fluxes are measured
     maxL=max(min9$H2O$TowerPosition_A)
-    nextL = sort(unique(min9Diff.list$H2O$TowerPosition_B),
+    nextL = sort(unique(min9$H2O$TowerPosition_B),
                  decreasing = TRUE)
     TopLevel = paste0(maxL,"_",nextL)
   } else{
     # Define top level where fluxes are measured
     maxL=max(min9$H2O$TowerPosition_A)
-    nextL = sort(unique(min9Diff.list$H2O$TowerPosition_A),
+    nextL = sort(unique(min9$H2O$TowerPosition_A),
                  decreasing = TRUE)[2]
     TopLevel = paste0(maxL,"_",nextL)
   }
@@ -74,11 +74,11 @@ calc.stability.correction <- function(sitecode, gas, min9){
   
   if( sitecode == "US-Uaf"){
     # Define top level where fluxes are measured
-    nextL = sort(unique(min9Diff.list$H2O$TowerPosition_B),
+    nextL = sort(unique(min9$H2O$TowerPosition_B),
                  decreasing = TRUE)
   } else{
     # Define top level where fluxes are measured
-    nextL = sort(unique(min9Diff.list$H2O$TowerPosition_A),
+    nextL = sort(unique(min9$H2O$TowerPosition_A),
                  decreasing = TRUE)[2]
   }
   TopLevel = paste0(maxL,"_",nextL)
@@ -137,7 +137,8 @@ calc.stability.correction <- function(sitecode, gas, min9){
   # zeta > 0 and (1 - 16 zeta)^(-1/2) for zeta <= 0, with zeta = MO.param = (z - d)/L of the pair.
   # These forms were derived for roughly -5 < zeta < 0 and 0 <= zeta < 1. That is their range of validity,
   # not a filter: they are applied to every value and K is not removed outside it. In the 2021-2026 run
-  # only 0.07 % (AE) and 0.13 % (WP) of the filtered values had zeta <= -5 or zeta >= 1, mostly stable.
+  # only 0.05 % (AE) and 0.10 % (WP) of the filtered values had zeta <= -5 or zeta >= 1, mostly stable (v3b run,
+  # eval repo workflows/manuscript/ms_S2.4_stability_range.R).
   #Eq 4.37 Lee. Stability coefficient for wind shear
   gas$phih[gas$MO.param>0 &!is.na(gas$MO.param>0)] = 1+5*gas$MO.param[gas$MO.param>0&!is.na(gas$MO.param>0)] 
   gas$phim[gas$MO.param>0 &!is.na(gas$MO.param>0)] = 1+5*gas$MO.param[gas$MO.param>0&!is.na(gas$MO.param>0)] 

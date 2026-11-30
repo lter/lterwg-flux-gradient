@@ -1,3 +1,7 @@
+# NOTE (Nov 2026): NOT used for the NEON ESSD fluxes (essd-2026-413). This K_WP uses z = TowerHeight_A
+# without d and NEON roughLength_interp, which differs from Eq. 7 of the paper. The paper's WP fluxes come from
+# EddyDiff_WP in calc.eddydiff.aero.R (flow.calc.flag.aero.batch.R, DoWP = 1).
+# Moved to deprecated/ (Nov 2026); the Validation scripts now use the AE batch (Eq. 7 WP) as well.
 #' calc.eddydiff.windprof.R
 #'
 #' @param sitecode  NEON site code
